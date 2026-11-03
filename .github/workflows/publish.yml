@@ -1,0 +1,50 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag must match package version
+        run: |
+          node -e '
+            const tag = process.env.GITHUB_REF_NAME.replace(/^v/, "");
+            const version = require("./package.json").version;
+            if (tag !== version) {
+              console.error(`tag ${tag} does not match package.json version ${version}`);
+              process.exit(1);
+            }
+            console.log("version", version);
+          '
+
+      - name: Unit test
+        run: npm test
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Build tarball for the release
+        run: npm pack
+
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dsh-session-inbox-*.tgz
+          generate_release_notes: true
