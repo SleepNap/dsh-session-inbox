@@ -35,10 +35,25 @@ jobs:
       - name: Unit test
         run: npm test
 
+      # A tag may point at a version that a local `npm publish` already put on
+      # the registry (the very first release usually is). Republishing the same
+      # version is rejected, so check first and keep the run green.
+      - name: Is this version already on npm?
+        id: published
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "dsh-session-inbox@${version}" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "dsh-session-inbox@${version} is already published; skipping npm publish"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # Trusted Publishing (OIDC): no long-lived npm token. The package must
       # list this repository and workflow under Settings → Trusted Publisher,
       # and the job needs `id-token: write` (declared above) for provenance.
       - name: Publish to npm
+        if: steps.published.outputs.exists == 'false'
         run: npm publish --provenance --access public
 
       - name: Build tarball for the release
