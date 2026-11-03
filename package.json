@@ -1,0 +1,56 @@
+{
+  "name": "dsh-session-inbox",
+  "version": "0.1.0",
+  "description": "A file-backed inbox for DeepSeek Harness sessions: any process drops a JSONL line into ~/.dsh/inbox/<sessionId>.jsonl and the target session picks it up when idle, as a normal user turn.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-peer-inbox": "./bin/dsh-peer-inbox.mjs"
+  },
+  "files": [
+    "lib/index.js",
+    "bin",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.1.7-0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test/pump.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "inbox",
+    "mailbox",
+    "queue",
+    "agent",
+    "session"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SleepNap/dsh-session-inbox.git"
+  },
+  "homepage": "https://github.com/SleepNap/dsh-session-inbox#readme",
+  "bugs": {
+    "url": "https://github.com/SleepNap/dsh-session-inbox/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

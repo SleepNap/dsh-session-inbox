@@ -1,0 +1,6 @@
+# Bundle patch layer for dsh-session-inbox. Referenced by package.json's
+# `dsh.bundle.patch`, so `dsh plugin add` reconciles this package into the
+# profile's bundle list and this row mounts the plugin.
+- insert:
+    - id: dsh-session-inbox
+      name: dsh-session-inbox
