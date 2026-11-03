@@ -9,7 +9,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-peer-inbox": "./bin/dsh-peer-inbox.mjs"
+    "dsh-peer-inbox": "bin/dsh-peer-inbox.mjs"
   },
   "files": [
     "lib/index.js",

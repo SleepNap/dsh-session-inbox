@@ -2,7 +2,9 @@
 
 中文 | [English](README.en.md)
 
+[![npm](https://img.shields.io/npm/v/dsh-session-inbox)](https://www.npmjs.com/package/dsh-session-inbox)
 [![CI](https://github.com/SleepNap/dsh-session-inbox/actions/workflows/ci.yml/badge.svg)](https://github.com/SleepNap/dsh-session-inbox/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/dsh-session-inbox)](LICENSE)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 会话用的**收件箱**。
 
@@ -23,17 +25,28 @@ bridge。但**跨产品**没有共享的会话注册表、没有共享路由、�
 
 ## 安装
 
-```sh
-# 从 npm 安装（预构建，无需构建授权）
-dsh plugin --profile <profile> add dsh-session-inbox
+**桌面应用（最省事）**：设置 → 插件 → **添加插件** → 输入包名 `dsh-session-inbox` → 安装 → 重启。
 
-# 直接从 git 安装（本包没有构建脚本，因此不需要 allowBuilds 授权）
+**命令行**：
+
+```sh
+dsh plugin --profile <profile> add dsh-session-inbox
+```
+
+**国内网络**：在「添加插件」里把源切成**中国大陆镜像源**（`registry.npmmirror.com`）。新版本同步到镜像有延迟，急的话可以去 npmmirror 的包页面手动同步一次。
+
+**其他方式**（不经过 npm）：
+
+```sh
+# GitHub 直装（本包没有构建脚本，因此不需要 allowBuilds 授权）
 dsh plugin --profile <profile> add github:SleepNap/dsh-session-inbox
 
-# 从本地目录或 tarball 安装
+# 本地目录或 tarball
 dsh plugin --profile <profile> add ./dsh-session-inbox
 dsh plugin --profile <profile> add ./dsh-session-inbox-0.1.0.tgz
 ```
+
+装完重启宿主。插件挂载时会打印 `[dsh-session-inbox] watching …`。
 
 装完重启宿主。插件挂载时会打印 `[dsh-session-inbox] watching …`。
 

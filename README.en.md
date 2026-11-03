@@ -2,7 +2,9 @@
 
 [中文](README.md) | English
 
+[![npm](https://img.shields.io/npm/v/dsh-session-inbox)](https://www.npmjs.com/package/dsh-session-inbox)
 [![CI](https://github.com/SleepNap/dsh-session-inbox/actions/workflows/ci.yml/badge.svg)](https://github.com/SleepNap/dsh-session-inbox/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/dsh-session-inbox)](LICENSE)
 
 A **mailbox for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) sessions**.
 
@@ -24,14 +26,23 @@ delivery goes to disk, execution stays with whoever owns the session.
 
 ## Install
 
-```sh
-# from npm (prebuilt, no build permissions needed)
-dsh plugin --profile <profile> add dsh-session-inbox
+**Desktop app (easiest)**: Settings → Plugins → **Add plugin** → enter `dsh-session-inbox` → install → restart.
 
-# straight from git (this package has no build script, so no allowBuilds needed)
+**Command line**:
+
+```sh
+dsh plugin --profile <profile> add dsh-session-inbox
+```
+
+**Behind the GFW**: switch the source in *Add plugin* to the **China mirror** (`registry.npmmirror.com`). Fresh versions take a while to reach the mirror; you can trigger a sync from the package page on npmmirror.
+
+**Without npm**:
+
+```sh
+# straight from git (no build script, so no allowBuilds permission needed)
 dsh plugin --profile <profile> add github:SleepNap/dsh-session-inbox
 
-# from a local directory or tarball
+# local directory or tarball
 dsh plugin --profile <profile> add ./dsh-session-inbox
 dsh plugin --profile <profile> add ./dsh-session-inbox-0.1.0.tgz
 ```
