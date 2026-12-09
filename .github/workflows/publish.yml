@@ -20,6 +20,11 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
+      # Trusted publishing (OIDC) needs npm >= 11.5.1; Node 22 still bundles npm 10,
+      # which would fail the publish with a plain 401 instead of exchanging the token.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@11
+
       - name: Tag must match package version
         run: |
           node -e '
