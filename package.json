@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-inbox",
-  "version": "0.1.0",
-  "description": "A file-backed inbox for DeepSeek Harness sessions: any process drops a JSONL line into ~/.dsh/inbox/<sessionId>.jsonl and the target session picks it up when idle, as a normal user turn.",
+  "version": "0.2.0",
+  "description": "A file-backed inbox for DeepSeek Harness sessions: any process drops a JSONL line into ~/.dsh/inbox/<sessionId>.jsonl and the live target receives it as a user message — queued as a Host queue row (visible and editable in the composer queue while busy) or steered into the next step of the running turn.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
